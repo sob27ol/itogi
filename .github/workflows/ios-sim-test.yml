@@ -40,7 +40,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: build/Build/Products/Release-iphonesimulator/Itogi.app
-          key: sim-app-${{ hashFiles('package-lock.json', 'app.json', 'App.tsx', 'index.ts', 'src/**', 'assets/**') }}
+          key: sim-app-${{ hashFiles('package-lock.json', 'app.json', 'App.tsx', 'index.ts', 'src/**', 'assets/**', '.github/workflows/ios-sim-test.yml') }}
 
       - name: Install JS dependencies
         if: steps.appcache.outputs.cache-hit != 'true'
@@ -69,12 +69,16 @@ jobs:
         run: |
           WS=$(ls -d ios/*.xcworkspace | head -n 1)
           SCHEME=$(basename "$WS" .xcworkspace)
+          # Локальная подпись, как при обычном запуске из Xcode: без неё симулятор не пускает приложение
+          # в связку ключей, и ссылка сервера (SecureStore) не сохраняется.
           xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
-            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual \
+            DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= \
             | tail -n 60
           test "${PIPESTATUS[0]}" -eq 0
+          codesign -d --entitlements - build/Build/Products/Release-iphonesimulator/*.app 2>&1 | tail -n 20 || true
 
       - name: Install Maestro
         run: |
