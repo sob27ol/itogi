@@ -1,7 +1,15 @@
 appId: com.itogi.app
 name: 03 Первый отчёт через нейросеть, вылупление, карточка дня
 ---
+- takeScreenshot: 03-00-before-start
 - tapOn: "Рассказать про первый день"
+# Если первое касание после настроек не дошло до приложения, снимок покажет это, а второе касание продолжит проверку.
+- runFlow:
+    when:
+      visible: "Рассказать про первый день"
+    commands:
+      - takeScreenshot: 03-00-first-tap-ignored
+      - tapOn: "Рассказать про первый день"
 - extendedWaitUntil:
     visible: "Готово"
     timeout: 15000
