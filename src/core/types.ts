@@ -5,7 +5,7 @@ export type LocalNow = { date: string; minutes: number };
 
 export type EntrySource = 'voice' | 'text' | 'notification';
 /** Одна запись «как было сказано». За день их может быть несколько («Добавить к сегодня»). */
-export type Entry = { at: string; text: string; source: EntrySource };
+export type Entry = { at: string; text: string; source: EntrySource; needsServer?: true };
 
 /** То, что вернула нейросеть (или простой разбор короткой записи). */
 export type DayDraft = { headline: string; done: string[]; tomorrow: string[]; wins: string[] };
@@ -53,16 +53,12 @@ export type WeekSummary = {
   createdAt: string;
 };
 
-export type VoiceModelId = 'qwen35-4b' | 'qwen35-2b';
-
 export type Settings = {
   reminders: boolean;
   /** Время первого напоминания HH:MM. */
   reminderTime: string;
   /** Утреннее «Дописать вчера» в 10:00, если вчера без отчёта. */
   morningNudge: boolean;
-  /** Выбранная модель; null — выбрать по памяти телефона. */
-  model: VoiceModelId | null;
   sound: boolean;
   haptics: boolean;
   /** Имя питомца (по умолчанию «Космик»), до 16 символов. */

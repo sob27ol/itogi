@@ -12,9 +12,6 @@ export type SecondaryProps = {
 export type DemoPreset = 'evening' | 'first' | 'morning' | 'comeback';
 /** Состояние и операции модели/копий предоставляет нативный слой. Необязательные операции не показываются. */
 export type SettingsActions = {
-  modelStatus?: string;
-  downloadModel?: () => void;
-  removeModel?: () => void;
   exportData?: () => void;
   importData?: () => void;
   notificationsDenied?: boolean;
@@ -26,4 +23,5 @@ export type SettingsProps = {
   onClose: () => void;
   onDemo?: (preset: DemoPreset) => void;
   actions?: SettingsActions;
+  onServerChange?: (connected: boolean) => void;
 };

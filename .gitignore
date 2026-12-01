@@ -47,3 +47,4 @@ dist-check/
 # Локальные заметки и стенд нейросети: в репозиторий не входят
 docs/
 tools/report-bench/
+__pycache__/

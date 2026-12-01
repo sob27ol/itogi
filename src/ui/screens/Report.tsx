@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { Pressable,ScrollView,Text,TextInput,View } from 'react-native';
 import type { AppState,Report } from '../../core/index';
-import { formatDay,removeWin,scoreLevel,streakOf } from '../../core/index';
+import { formatDay,pendingServerText,removeWin,scoreLevel,streakOf } from '../../core/index';
 import { Button,Heading,SmallButton } from '../components/Controls';
 import { s } from '../components/styles';
 import { scoreColors } from '../theme';
@@ -23,10 +23,13 @@ type Props = {
     save: () => void;
     onClose: () => void;
     onDelete: () => void;
+    serverReady: boolean;
+    reparsing: boolean;
+    onReparse: () => void;
 };
 export function Report(props: Props) {
     const { report, draftState, reportDate, info, reportNotice, updateDraft, patchLine, update, chooseWin, ownWin, setOwnWin,
-      showEntries, setShowEntries, newReport, save, onClose, onDelete } = props;
+      showEntries, setShowEntries, newReport, save, onClose, onDelete, serverReady, reparsing, onReparse } = props;
     return <>
         <Heading title={formatDay(reportDate, info.today)} close={onClose}/>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.reportBody}>
@@ -72,6 +75,11 @@ export function Report(props: Props) {
                 });
             }}/>
         </View>)}
+        {!!pendingServerText(report) && (serverReady
+          ? <Pressable accessibilityRole="button" disabled={reparsing} onPress={onReparse}>
+              <Text style={s.gold}>{reparsing ? 'Разбираю…' : 'Разобрать нейросетью'}</Text>
+            </Pressable>
+          : <Text style={s.caption}>Подключи сервер в настройках, чтобы разобрать запись</Text>)}
         <Text style={s.section}>Победы <Text style={s.caption}>до трёх</Text>
         </Text>
         <View style={s.winWrap}>{report.wins.map((x, i) => <Pressable key={i} style={s.win} onPress={() =>

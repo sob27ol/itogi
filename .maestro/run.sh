@@ -8,6 +8,14 @@ set -m
 ROOT=$(pwd)
 OUT="$ROOT/sim-out"
 mkdir -p "$OUT/shots" "$OUT/video" "$OUT/maestro" "$OUT/crash"
+python3 .maestro/mock-server.py &
+MOCKPID=$!
+trap 'kill "$MOCKPID" 2>/dev/null || true' EXIT
+sleep 1
+if ! kill -0 "$MOCKPID" 2>/dev/null; then
+  echo "Мок-сервер не запустился" >&2
+  exit 1
+fi
 APP=$(ls -d build/Build/Products/Release-iphonesimulator/*.app | head -n 1)
 echo "App: $APP" | tee "$OUT/summary.txt"
 
@@ -72,11 +80,12 @@ dump_notifications() {
 }
 
 run_flow 01-first-launch
-run_flow 02-model-download
+run_flow 02-server-connect
 run_flow 03-first-report
 dump_notifications "после первого отчёта"
 run_flow 04-crash-recovery
 run_flow 05-add-and-close
+run_flow 05b-reparse
 run_flow 06-tabs
 run_flow 07-settings
 run_flow 08-restart
@@ -84,7 +93,10 @@ run_flow 08-restart
 # Напоминание с ответом одной фразой: приложение уходит в фон, симулятор получает уведомление категории evening.
 run_flow 09a-to-background
 cat > "$OUT/push.json" <<EOF
-{"aps":{"alert":{"title":"Как прошёл день?","body":"Ответь одной фразой"},"category":"evening","sound":"default"},"body":{"reportDate":"$TODAY"}}
+{
+  "aps":{"alert":{"title":"Как прошёл день?","body":"Ответь одной фразой"},"category":"evening","sound":"default"},
+  "body":{"reportDate":"$TODAY"}
+}
 EOF
 xcrun simctl push "$UDID" com.itogi.app "$OUT/push.json" 2>&1 | tee -a "$OUT/summary.txt"
 run_flow 09b-quick-reply
@@ -97,7 +109,8 @@ kill "$LOGPID" 2>/dev/null
 cp ~/Library/Logs/DiagnosticReports/Itogi* "$OUT/crash/" 2>/dev/null || true
 ls -la ~/Library/Logs/DiagnosticReports/ > "$OUT/crash/list.txt" 2>&1 || true
 # Снимки сценариев (имена вида 01-02-...) собираются в shots/ одним списком, где бы Maestro их ни сохранила.
-find "$OUT/shots" "$OUT/maestro" "$ROOT/.maestro" "$HOME/.maestro/tests" -type f -name '[0-9][0-9]-[0-9][0-9]-*.png' 2>/dev/null | while read -r f; do
+find "$OUT/shots" "$OUT/maestro" "$ROOT/.maestro" "$HOME/.maestro/tests" \
+  -type f -name '[0-9][0-9]-[0-9][0-9]-*.png' 2>/dev/null | while read -r f; do
   [ "$(dirname "$f")" = "$OUT/shots" ] || mv -f "$f" "$OUT/shots/"
 done
 echo "Screenshots: $(ls "$OUT/shots" | wc -l)" | tee -a "$OUT/summary.txt"

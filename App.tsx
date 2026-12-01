@@ -11,10 +11,11 @@ import { Report as ReportScreen } from './src/ui/screens/Report';
 import { DayCard as DayCardScreen } from './src/ui/screens/DayCard';
 import { CelebrationScreen } from './src/ui/screens/Celebrations';
 import { Onboarding } from './src/ui/screens/Onboarding';
-import { addEntry, addWin, buildDayRequest, buildWeekRequest, cleanPetName, dayCard, defaultModel, deleteReport, formatDay, formatLongDay,
+import { addEntry, addWin, applyGlossary, buildServerDayRequest, buildServerWeekRequest, cleanPetName, dayCard, deleteReport,
+  formatDay, formatLongDay,
   freezeNotice, localNow, needsModel, parseDayReply, parseTime, parseWeekReply, petGrowth, petLine, petMood, plainDraft, plainWeek,
   plural, QUESTIONS, removeWin, saveWeek, scoreLevel, streakOf, totalSparks, updateReport, weekReports, weekStart, weekStats,
-  weekToBuild, weekday, } from './src/core/index';
+  weekToBuild, weekday, splitForServer, mergeDrafts, pendingServerText, reparseEntries, } from './src/core/index';
 import type { AppState, DayCard, DayDraft, LocalNow, PetStage, Report } from './src/core/index';
 import { demoPreset, type DemoPreset } from './src/demo/state';
 import { Sky } from './src/ui/Sky';
@@ -28,13 +29,22 @@ import { loadState, saveState, flushState, drainQueued, getOnboarded, setOnboard
 import { initializeNotifications, requestNotificationPermission, syncReminders, onRecordRequest } from './src/native/notify';
 import { registerBackground } from './src/native/background';
 import { requestSpeechPermission, startSpeech, stopSpeech } from './src/native/speech';
-import { checkModelCrash, getModelSafety, getModelStatus, runModel, totalMemory } from './src/native/llm';
+import { getServer, serverParse } from './src/native/server';
 import { playSound } from './src/native/sound';
 import { haptic } from './src/native/haptics';
 type Tab = 'evening' | 'history' | 'weeks' | 'wins';
 type Screen = 'tabs' | 'record' | 'writing' | 'report' | 'card' | 'settings' | 'onboarding';
 const stamp = () => new Date().toISOString();
 const demo = Platform.OS === 'web';
+async function parseStory(text: string, words: string[]): Promise<DayDraft> {
+    const drafts: DayDraft[] = [];
+    for (const part of splitForServer(applyGlossary(text))) {
+        const parsed = parseDayReply((await serverParse(buildServerDayRequest(part, words))).reply);
+        if (!parsed) throw new Error('Сервер вернул неполный ответ');
+        drafts.push(parsed);
+    }
+    return mergeDrafts(drafts);
+}
 function Main() {
     const initial = demoPreset('evening', localNow());
     const [state, setState] = useState<AppState>(initial.state);
@@ -61,8 +71,12 @@ function Main() {
     const [typing, setTyping] = useState(false);
     const [volume, setVolume] = useState(0);
     const [question, setQuestion] = useState(0);
-    const [phase, setPhase] = useState('Загружаю нейросеть…');
+    const [serverReady, setServerReady] = useState(demo);
+    const [reparsing, setReparsing] = useState(false);
     const [draftState, setDraftState] = useState<AppState | null>(null);
+    // Разбор на сервере идёт до 45 с: результат кладём в самый свежий черновик, чтобы не затереть правки за это время.
+    const draftRef = useRef(draftState);
+    draftRef.current = draftState;
     const [reportDate, setReportDate] = useState('');
     const [newReport, setNewReport] = useState(false);
     const [reportNotice, setReportNotice] = useState('');
@@ -90,14 +104,15 @@ function Main() {
         void (async () => {
             await initializeNotifications().catch(() => undefined);
             await registerBackground().catch(() => undefined);
-            const crash = await checkModelCrash().catch(() => null);
+            setServerReady(!!await getServer().catch(() => null));
             let loaded = await drainQueued().catch(() => loadState());
             // Запись, которую не успели записать в отчёт (приложение упало или закрылось посреди разбора).
             const pending = await readPending().catch(() => null);
             const recovered = !!pending && !loaded.reports[pending.date]?.entries.some(e => e.at === pending.at && e.text === pending.text);
             if (pending && recovered)
                 loaded = addEntry(loaded, pending.date, pending.draft ?? plainDraft(pending.text), { at: pending.at, text: pending.text,
-                  source: pending.source }, pending.structured ?? 'plain');
+                  source: pending.source, ...(needsModel(pending.text) && pending.structured !== 'model'
+                    ? { needsServer: true as const } : {}) }, pending.structured ?? 'plain');
             const onboarded = await getOnboarded();
             if (!mounted)
                 return;
@@ -114,10 +129,6 @@ function Main() {
                 setScreen('onboarding');
             const notice = freezeNotice(loaded, localNow());
             const messages: string[] = [];
-            if (crash)
-                messages.push(crash.next === 'cpu' ? `Нейросеть упала ${crash.failure.step === 'load' ? 'при загрузке' : 'при разборе'
-                  }. Дальше разбираю на процессоре, это чуть дольше.`
-                  : 'Нейросеть снова упала. Пока отчёты собираются без неё, включить можно в настройках.');
             if (recovered)
                 messages.push('Прошлая запись сохранилась в отчёте.');
             if (notice) {
@@ -183,40 +194,29 @@ function Main() {
         const date = dateRef.current;
         const pending: PendingEntry = { date, text, source: sourceRef.current, at: stamp() };
         setScreen('writing');
-        setPhase('Загружаю нейросеть…');
-        // Сначала запись сохраняется на телефон: даже если нейросеть уронит приложение, рассказ не потеряется.
         await savePending(pending).catch(() => undefined);
         let draft: DayDraft = plainDraft(text);
         let structured: 'plain' | 'model' = 'plain';
         let notice = '';
         if (needsModel(text)) {
-            const id = stateRef.current.settings.model ?? defaultModel(totalMemory);
-            if (getModelSafety().disabled)
-                notice = 'Нейросеть отключена после сбоя, сохранил как сказано. Включить можно в настройках';
-            else if (getModelStatus(id) === 'ready') {
-                // Экран не гаснет, пока идёт разбор: в фоне iOS не даёт нейросети работать.
-                await activateKeepAwakeAsync('itogi-model').catch(() => undefined);
+            if (await getServer().catch(() => null)) {
+                await activateKeepAwakeAsync('itogi-server').catch(() => undefined);
                 try {
-                    const raw = await runModel(id, buildDayRequest(text, stateRef.current.settings.words), p => setPhase(p === 'loading' ? 'Загружаю нейросеть…' :
-                      'Пишу отчёт…'));
-                    const parsed = parseDayReply(raw);
-                    if (!parsed)
-                        throw new Error('Некорректный ответ');
-                    draft = parsed;
+                    draft = await parseStory(text, stateRef.current.settings.words);
                     structured = 'model';
+                } catch (error) {
+                    const reason = error instanceof Error ? error.message : 'неизвестная ошибка';
+                    notice = `Не получилось разобрать на сервере: ${reason}. Сохранил как сказано, разобрать можно кнопкой ниже.`;
+                } finally {
+                    try { deactivateKeepAwake('itogi-server'); } catch { /* Уже выключено. */ }
                 }
-                catch {
-                    notice = 'Нейросеть не успела, сохранил как сказано';
-                }
-                finally {
-                    try { deactivateKeepAwake('itogi-model'); } catch { /* уже выключено */ }
-                }
+            } else {
+                notice = 'Сохранил как сказано. Чтобы рассказы разбирала нейросеть, подключи сервер в настройках.';
             }
-            else
-                notice = 'Скачай нейросеть в настройках, чтобы отчёт собирался сам';
         }
         await savePending({ ...pending, draft, structured }).catch(() => undefined);
-        const next = addEntry(stateRef.current, date, draft, { at: pending.at, text, source: pending.source }, structured);
+        const next = addEntry(stateRef.current, date, draft, { at: pending.at, text, source: pending.source,
+          ...(needsModel(text) && structured === 'plain' ? { needsServer: true as const } : {}) }, structured);
         setDraftState(next);
         setReportDate(date);
         setNewReport(true);
@@ -244,7 +244,8 @@ function Main() {
             void (async () => { try {
                 if (!await requestSpeechPermission())
                     throw new Error('Нет разрешения');
-                startSpeech({ words: stateRef.current.settings.words, onText: text => { entryRef.current = text; setEntryText(text); }, onVolume: setVolume, onError:
+                startSpeech({ words: stateRef.current.settings.words, onText: text => { entryRef.current = text;
+                  setEntryText(text); }, onVolume: setVolume, onError:
                   setSpeechError, onEnd: () => { if (autoFinish.current && entryRef.current)
                         void finish(entryRef.current); } });
             }
@@ -285,16 +286,12 @@ function Main() {
             return;
         let draft = plainWeek(reports);
         let structured: 'plain' | 'model' = 'plain';
-        const id = base.settings.model ?? defaultModel(totalMemory);
-        if (getModelStatus(id) === 'ready')
+        if (await getServer().catch(() => null)) {
             try {
-                const reply = parseWeekReply(await runModel(id, buildWeekRequest(reports)));
-                if (reply) {
-                    draft = reply;
-                    structured = 'model';
-                }
-            }
-            catch { /* Сохраняем простой итог. */ }
+                const reply = parseWeekReply((await serverParse(buildServerWeekRequest(reports))).reply);
+                if (reply) { draft = reply; structured = 'model'; }
+            } catch { /* Сохраняем простой итог. */ }
+        }
         const current = stateRef.current;
         commit(saveWeek(current, { weekStart: start, ...draft, stats: weekStats(current, start, nowRef.current), reportDates:
           reports.map(r => r.date), structured, createdAt: stamp() }));
@@ -331,6 +328,23 @@ function Main() {
         commit(next); };
     const openReport = (date: string) => { setDraftState(stateRef.current); setReportDate(date); setNewReport(false);
       setReportNotice(''); setShowEntries(false); setOwnWin(''); setScreen('report'); };
+    const reparse = async () => {
+        if (!draftState || !report || reparsing) return;
+        setReparsing(true);
+        setReportNotice('');
+        await activateKeepAwakeAsync('itogi-server').catch(() => undefined);
+        const date = reportDate;
+        try {
+            const parsed = await parseStory(pendingServerText(report), draftState.settings.words);
+            const latest = draftRef.current;
+            if (latest) updateDraft(reparseEntries(latest, date, parsed, stamp()));
+        } catch (error) {
+            setReportNotice(error instanceof Error ? error.message : 'Не получилось разобрать запись');
+        } finally {
+            try { deactivateKeepAwake('itogi-server'); } catch { /* Уже выключено. */ }
+            setReparsing(false);
+        }
+    };
     const info = streakOf(state, now);
     const growth = petGrowth(info.totalReports, state.settings.petName);
     const mood = petMood(now, info, parseTime(state.settings.reminderTime));
@@ -355,7 +369,8 @@ function Main() {
       outputRange: [12, 0] }) }] }]}>
       {screen === 'tabs' && <>
         {tab === 'evening' ? <Evening state={state} info={info} growth={growth} mood={mood} line={line} beginRecord={beginRecord}
-          openReport={openReport} onSettings={() => { setSettingsBack('tabs'); setScreen('settings'); }}/> : <Secondary tab={tab} state={state} now={now}
+          openReport={openReport} onSettings={() => { setSettingsBack('tabs'); setScreen('settings'); }}/>
+          : <Secondary tab={tab} state={state} now={now}
           onOpenReport={openReport} onUpdateState={commit} onBuildWeek={buildWeek}/>}
         <View style={s.tabs}>{([['evening', 'moon', 'Вечер'], ['history', 'calendar', 'История'], ['weeks', 'bars', 'Итоги'], ['wins',
           'star', 'Победы']] as const).map(([id, iconName, title]) => <Pressable key={id} accessibilityRole="button" onPress={() =>
@@ -365,7 +380,7 @@ function Main() {
         </Pressable>)}</View>
       </>}
       {screen === 'settings' && <Settings state={state} now={now} onUpdateState={commit} onClose={() => setScreen(settingsBack)}
-        onDemo={chooseDemo}/>}
+        onDemo={chooseDemo} onServerChange={setServerReady}/>}
       {screen === 'record' && <Record recordDate={recordDate} info={info} setRecordDate={setRecordDate} typing={typing}
         entryText={entryText} volume={volume} question={question} questionOpacity={questionOpacity} speechError={speechError}
         onClose={() => { autoFinish.current = false; stopSpeech(); setScreen('tabs'); }} onText={value => { entryRef.current = value;
@@ -376,11 +391,12 @@ function Main() {
                 sourceRef.current = 'text';
                 setEntrySource('text');
             }}/>}
-      {screen === 'writing' && <Writing growth={growth} phase={phase} petName={cleanPetName(state.settings.petName)}/>}
+      {screen === 'writing' && <Writing growth={growth} petName={cleanPetName(state.settings.petName)}/>}
       {screen === 'report' && report && draftState && <ReportScreen report={report} draftState={draftState} reportDate={reportDate}
         info={info} reportNotice={reportNotice} updateDraft={updateDraft} patchLine={patchLine} update={update} chooseWin={chooseWin}
         ownWin={ownWin} setOwnWin={setOwnWin} showEntries={showEntries} setShowEntries={setShowEntries} newReport={newReport}
-        save={save} onClose={closeReport} onDelete={() => setConfirmDelete(true)}/>}
+        save={save} onClose={closeReport} onDelete={() => setConfirmDelete(true)}
+        serverReady={serverReady} reparsing={reparsing} onReparse={() => void reparse()}/>}
       {screen === 'card' && card && (celebrationIndex < card.celebrations.length
         ? <CelebrationScreen key={celebrationIndex} celebration={card.celebrations[celebrationIndex]}
             petName={cleanPetName(card.state.settings.petName)} previousStage={previousStage} sound={state.settings.sound}
@@ -391,7 +407,7 @@ function Main() {
             setScreen('tabs');
           }} />)}
       {screen === 'onboarding' && <Onboarding petName={cleanPetName(state.settings.petName)} granted={granted}
-        modelReady={getModelStatus(state.settings.model ?? defaultModel(totalMemory)) === 'ready'}
+        serverReady={serverReady}
         onNotification={() => void requestNotificationPermission().then(ok => setGranted(g => ({ ...g, notifications: ok })))
           .catch(() => undefined)}
         onSpeech={() => void requestSpeechPermission().then(ok => setGranted(g => ({ ...g, speech: ok }))).catch(() => undefined)}

@@ -1,5 +1,5 @@
 // Чистые функции над AppState. Хранение (AsyncStorage) — в src/native/storage.ts.
-import { cleanWords, MAX_WINS, tidyItem } from './prompts.ts';
+import { cleanWords, MAX_WINS, needsModel, plainDraft, tidyItem } from './prompts.ts';
 import { cleanPetName, DEFAULT_PET_NAME, PET_STAGE_ORDER, petGrowth, reportSparks } from './rewards.ts';
 import { computeStreak } from './streak.ts';
 import type { StreakInfo } from './streak.ts';
@@ -9,7 +9,7 @@ export const STORAGE_KEY = 'itogi.state.v1';
 export const QUICK_QUEUE_KEY = 'itogi.quick-queue.v1';
 
 export const DEFAULT_SETTINGS: Settings = {
-  reminders: true, reminderTime: '20:00', morningNudge: true, model: null, sound: true, haptics: true, petName: DEFAULT_PET_NAME,
+  reminders: true, reminderTime: '20:00', morningNudge: true, sound: true, haptics: true, petName: DEFAULT_PET_NAME,
   words: [],
 };
 
@@ -53,6 +53,30 @@ export function addEntry(state: AppState, date: string, draft: DayDraft, entry: 
 
 export type ReportPatch = Partial<Pick<Report, 'headline' | 'done' | 'tomorrow' | 'score'>>;
 
+export function pendingServerText(report: Report): string {
+  return report.entries.filter(e => e.needsServer).slice().sort((a, b) => a.at.localeCompare(b.at))
+    .map(e => e.text).join(' ');
+}
+
+export function reparseEntries(state: AppState, date: string, draft: DayDraft, at: string): AppState {
+  const old = state.reports[date];
+  const pending = old?.entries.filter(e => e.needsServer) ?? [];
+  if (!old || !pending.length) return state;
+  const plain = pending.map(e => plainDraft(e.text));
+  const fallback = new Set(plain.map(p => norm(p.done[0] ?? '')));
+  const known = new Set([...old.wins, ...old.suggestedWins].map(norm));
+  const report: Report = {
+    ...old,
+    headline: plain.some(p => norm(p.headline) === norm(old.headline)) ? draft.headline : old.headline,
+    done: uniq([...old.done.filter(x => !fallback.has(norm(x))), ...draft.done]),
+    tomorrow: uniq([...old.tomorrow, ...draft.tomorrow]),
+    suggestedWins: uniq([...old.suggestedWins, ...draft.wins.filter(w => !known.has(norm(w)))]).slice(0, 6),
+    entries: old.entries.map(e => { const { needsServer, ...rest } = e; return rest; }),
+    structured: 'model', updatedAt: at,
+  };
+  return { ...state, reports: { ...state.reports, [date]: report } };
+}
+
 export function updateReport(state: AppState, date: string, patch: ReportPatch, at: string): AppState {
   const old = state.reports[date];
   if (!old) return state;
@@ -86,7 +110,8 @@ export function removeWin(state: AppState, date: string, text: string, at: strin
 export function dismissSuggestion(state: AppState, date: string, text: string, at: string): AppState {
   const old = state.reports[date];
   if (!old) return state;
-  return { ...state, reports: { ...state.reports, [date]: { ...old, suggestedWins: old.suggestedWins.filter(w => w !== text), updatedAt: at } } };
+  return { ...state, reports: { ...state.reports, [date]: { ...old, suggestedWins: old.suggestedWins.filter(w => w !== text),
+    updatedAt: at } } };
 }
 
 export function deleteReport(state: AppState, date: string): AppState {
@@ -112,7 +137,8 @@ export function drainQuick(state: AppState, queue: QuickEntry[], toDraft: (text:
   let s = state;
   for (const q of queue) {
     if (!q.text.trim()) continue;
-    s = addEntry(s, q.date, toDraft(q.text), { at: q.at, text: q.text.trim(), source: 'notification' }, 'plain');
+    s = addEntry(s, q.date, toDraft(q.text), { at: q.at, text: q.text.trim(), source: 'notification',
+      ...(needsModel(q.text) ? { needsServer: true as const } : {}) }, 'plain');
   }
   return s;
 }
@@ -150,9 +176,12 @@ export function dayCard(state: AppState, date: string, now: LocalNow): DayCard {
     seen.petStage = growth.stage;
   }
   if (comeback && streak.lastBrokenLength > 0) celebrations.push({ kind: 'comeback', was: streak.lastBrokenLength });
-  if (streak.best > seen.bestStreak && streak.best >= 3 && streak.best === streak.current) celebrations.push({ kind: 'record', best: streak.best });
+  if (streak.best > seen.bestStreak && streak.best >= 3 && streak.best === streak.current) {
+    celebrations.push({ kind: 'record', best: streak.best });
+  }
   seen.bestStreak = Math.max(seen.bestStreak, streak.best);
-  if (streak.freezesEarned > seen.freezesEarned) { celebrations.push({ kind: 'freeze-earned', freezes: streak.freezes }); seen.freezesEarned = streak.freezesEarned; }
+  if (streak.freezesEarned > seen.freezesEarned) { celebrations.push({ kind: 'freeze-earned', freezes: streak.freezes });
+    seen.freezesEarned = streak.freezesEarned; }
   return { date, streak: streak.current, sparks, celebrations, state: { ...state, seen } };
 }
 
@@ -172,7 +201,9 @@ export function exportData(state: AppState, at: string): string {
 
 /** Настройки из сохранения или копии: недостающие поля по умолчанию, свои слова всегда списком. */
 function reviveSettings(base: Settings, saved: unknown): Settings {
-  const merged = { ...base, ...(saved && typeof saved === 'object' ? saved : {}) } as Settings;
+  const input = saved && typeof saved === 'object' ? saved as Record<string, unknown> : {};
+  const allowed = Object.fromEntries(Object.keys(base).filter(k => k in input).map(k => [k, input[k]]));
+  const merged = { ...base, ...allowed } as Settings;
   return { ...merged, words: cleanWords(merged.words) };
 }
 
@@ -182,7 +213,8 @@ export function importData(json: string): AppState | null {
     const d = JSON.parse(json);
     if (d?.app !== 'itogi' || d.version !== 1 || typeof d.reports !== 'object') return null;
     const base = emptyState();
-    return { version: 1, reports: d.reports, weeks: d.weeks ?? {}, settings: reviveSettings(base.settings, d.settings), seen: { ...base.seen, ...d.seen } };
+    return { version: 1, reports: d.reports, weeks: d.weeks ?? {}, settings: reviveSettings(base.settings, d.settings),
+    seen: { ...base.seen, ...d.seen } };
   } catch {
     return null;
   }
@@ -195,7 +227,8 @@ export function reviveState(raw: string | null): AppState {
     const d = JSON.parse(raw);
     const base = emptyState();
     if (d?.version !== 1) return base;
-    return { version: 1, reports: d.reports ?? {}, weeks: d.weeks ?? {}, settings: reviveSettings(base.settings, d.settings), seen: { ...base.seen, ...d.seen } };
+    return { version: 1, reports: d.reports ?? {}, weeks: d.weeks ?? {}, settings: reviveSettings(base.settings, d.settings),
+    seen: { ...base.seen, ...d.seen } };
   } catch {
     return emptyState();
   }

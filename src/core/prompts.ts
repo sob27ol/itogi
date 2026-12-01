@@ -2,10 +2,6 @@
 import type { DayDraft, Report } from './types.ts';
 import { wordCount } from './rewards.ts';
 
-export type ChatMessage = { role: 'system' | 'user' | 'assistant'; content: string };
-/** temperature 0: на стенде с 0.2 модель исказила факт в длинном рассказе, с 0 — 4 из 4 новых вечеров верно. */
-export type ModelRequest = { messages: ChatMessage[]; schema: object; maxTokens: number; temperature: number };
-
 /** Записи короче этого не идут в нейросеть: их достаточно аккуратно оформить кодом. */
 export const MIN_WORDS_FOR_MODEL = 15;
 export const MAX_WINS = 3;
@@ -20,23 +16,33 @@ export const daySchema = {
   },
 };
 
-export const DAY_SYSTEM = `Ты превращаешь надиктованный вечерний рассказ человека о его дне в короткий аккуратный отчёт. Возвращаешь только JSON.
+export const DAY_SYSTEM = `Ты превращаешь надиктованный вечерний рассказ человека о его дне в короткий аккуратный \
+отчёт. Возвращаешь только JSON.
 Правила:
-- Пиши от первого лица, прошедшим временем, простыми словами самого рассказчика. Ничего не добавляй от себя, не хвали, не оценивай, не додумывай.
+- Пиши от первого лица, прошедшим временем, простыми словами самого рассказчика. Ничего не добавляй от себя, не хвали, \
+не оценивай, не додумывай.
 - Убери слова-паразиты («короче», «ну», «эээ», «так», «значит»), повторы и оговорки.
 - Имена людей пиши точно как сказано: «Женя» остаётся «Женя», не «Евгений». Названия сайтов и программ не меняй.
 - Чужие слова и реакции передавай как сказано («она сказала, что всё понятно»), не усиливай и не пересказывай по-своему.
 - Не заменяй его слова своими: кто и что — как у него («ребята по игре» не превращай в «игроков»).
 - Числа пиши цифрами: «двести десять тысяч» → «210 тысяч», «тридцать пять» → «35».
-- headline: одна короткая фраза — главное за день, только из сказанного. Если он сказал, как себя чувствует («устал», «кайфовый день»), можно добавить это в конце.
-- done: что он сделал, по порядку рассказа. Один пункт — одно дело, одной фразой. Цифры, имена и детали сохраняй. Мелочи одного дела объединяй в один пункт. Без рубрик и заголовков.
-- tomorrow: только то, что он прямо собирается сделать завтра или дальше. Если не сказал — пустой список. Планы на завтра не повторяй в done («накидал планы на завтра» не пиши).
-- wins: до трёх пунктов, только настоящие достижения из done: закончил, получилось, договорился, вырос результат, рекорд, впервые. Обычную рутину и начатое, но не законченное («написал половину») победой не считай. Если побед нет — пустой список.`;
+- headline: одна короткая фраза — главное за день, только из сказанного. Если он сказал, как себя чувствует («устал», \
+«кайфовый день»), можно добавить это в конце.
+- done: что он сделал, по порядку рассказа. Один пункт — одно дело, одной фразой. Цифры, имена и детали сохраняй. \
+Мелочи одного дела объединяй в один пункт. Без рубрик и заголовков.
+- tomorrow: только то, что он прямо собирается сделать завтра или дальше. Если не сказал — пустой список. Планы на \
+завтра не повторяй в done («накидал планы на завтра» не пиши).
+- wins: до трёх пунктов, только настоящие достижения из done: закончил, получилось, договорился, вырос результат, \
+рекорд, впервые. Обычную рутину и начатое, но не законченное («написал половину») победой не считай. Если побед нет — \
+пустой список.`;
 
 export const DAY_EXAMPLES: [string, DayDraft][] = [
-  ['ну короче сегодня с утра сидел с отчётом по продажам, эээ, свёл наконец за ноябрь, вышло двести сорок тысяч. Потом с Женей обсуждали новый сайт, договорились что он сделает первую версию к пятнице. Вечером ничего, отдыхал. Завтра надо съездить в банк', {
+  ['ну короче сегодня с утра сидел с отчётом по продажам, эээ, свёл наконец за ноябрь, вышло двести ' +
+    'сорок тысяч. Потом с Женей обсуждали новый сайт, договорились что он сделает первую версию к ' +
+    'пятнице. Вечером ничего, отдыхал. Завтра надо съездить в банк', {
     headline: 'Свёл продажи за ноябрь, 240 тысяч, и договорился с Женей о первой версии сайта',
-    done: ['Свёл отчёт по продажам за ноябрь: вышло 240 тысяч', 'Обсудил с Женей новый сайт: он сделает первую версию к пятнице', 'Вечером отдыхал'],
+    done: ['Свёл отчёт по продажам за ноябрь: вышло 240 тысяч',
+      'Обсудил с Женей новый сайт: он сделает первую версию к пятнице', 'Вечером отдыхал'],
     tomorrow: ['Съездить в банк'],
     wins: ['Свёл отчёт по продажам за ноябрь', 'Договорился с Женей о первой версии сайта к пятнице'],
   }],
@@ -55,7 +61,9 @@ export const WEEK_SYSTEM = `Ты собираешь итог недели чел
 Правила:
 - Пиши от первого лица, прошедшим временем, простыми словами. Используй только то, что есть в отчётах; ничего не додумывай и не хвали.
 - headline: одна фраза — чем была эта неделя.
-- highlights: главное, что сделано за неделю, 4–8 пунктов. Один пункт — одно дело или одна тема; разные дела в один пункт не склеивай. Дело, которое шло несколько дней, — один пункт («Написал и отправил план для Макса»). Отдых и личное — одним последним пунктом. Цифры и имена сохраняй. Без точки в конце пункта.
+- highlights: главное, что сделано за неделю, 4–8 пунктов. Один пункт — одно дело или одна тема; разные дела в один \
+пункт не склеивай. Дело, которое шло несколько дней, — один пункт («Написал и отправил план для Макса»). Отдых и \
+личное — одним последним пунктом. Цифры и имена сохраняй. Без точки в конце пункта.
 - wins: до пяти самых сильных побед недели из отчётов, коротко, без точки в конце.`;
 
 type WeekInputReport = Pick<Report, 'date' | 'headline' | 'done' | 'wins' | 'score'>;
@@ -82,23 +90,11 @@ export function cleanWords(value: unknown): string[] {
   const parts = Array.isArray(value) ? value : typeof value === 'string' ? value.split(/[,;\n]/u) : [];
   const seen = new Set<string>();
   return parts.filter((x): x is string => typeof x === 'string').map(x => x.replace(/\s+/g, ' ').trim().slice(0, 40))
-    .filter(x => { const k = x.toLocaleLowerCase('ru'); if (!x || seen.has(k)) return false; seen.add(k); return true; }).slice(0, MAX_WORDS);
+    .filter(x => { const k = x.toLocaleLowerCase('ru'); if (!x || seen.has(k)) return false;
+      seen.add(k); return true; }).slice(0, MAX_WORDS);
 }
 
 export const needsModel = (text: string) => wordCount(text) >= MIN_WORDS_FOR_MODEL;
-
-export function buildDayRequest(text: string, words: string[] = []): ModelRequest {
-  const own = cleanWords(words);
-  const system = own.length ? `${DAY_SYSTEM}\n- Эти имена и названия пиши именно так: ${own.join(', ')}.` : DAY_SYSTEM;
-  const messages: ChatMessage[] = [{ role: 'system', content: system }];
-  for (const [u, a] of DAY_EXAMPLES) messages.push({ role: 'user', content: u }, { role: 'assistant', content: JSON.stringify(a) });
-  messages.push({ role: 'user', content: applyGlossary(text) });
-  return { messages, schema: daySchema, maxTokens: 700, temperature: 0 };
-}
-
-export function buildWeekRequest(reports: WeekInputReport[]): ModelRequest {
-  return { messages: [{ role: 'system', content: WEEK_SYSTEM }, { role: 'user', content: weekInput(reports) }], schema: weekSchema, maxTokens: 700, temperature: 0 };
-}
 
 const FILLERS = /(^|[\s,.!?])(?:ну|короче|эээ+|эм+|типа|как бы|значит|в общем|так вот)(?=[\s,.!?]|$)/giu;
 
@@ -110,7 +106,8 @@ export function tidyItem(s: string): string {
 
 /** Короткая запись или запасной разбор без нейросети: убираем паразитов, ставим заглавную букву. */
 export function plainDraft(text: string): DayDraft {
-  const cleaned = applyGlossary(text).replace(FILLERS, '$1').replace(/\s+([,.!?])/g, '$1').replace(/^[\s,.]+/u, '').replace(/,\s*,/g, ',').replace(/\s+/g, ' ').trim();
+  const cleaned = applyGlossary(text).replace(FILLERS, '$1').replace(/\s+([,.!?])/g, '$1').replace(/^[\s,.]+/u, '').replace(/,\s*,/g, ',')
+    .replace(/\s+/g, ' ').trim();
   const item = tidyItem(cleaned || text);
   return { headline: item, done: item ? [item] : [], tomorrow: [], wins: [] };
 }
@@ -153,7 +150,8 @@ export function parseWeekReply(raw: string): WeekDraft | null {
 export function plainWeek(reports: WeekInputReport[]): WeekDraft {
   const highlights = reports.map(r => r.headline).filter(Boolean).slice(0, 8);
   const wins = [...new Set(reports.flatMap(r => r.wins))].slice(0, 5);
-  return { headline: `${reports.length} ${reports.length === 1 ? 'отчёт' : reports.length < 5 ? 'отчёта' : 'отчётов'} за неделю`, highlights, wins };
+  const word = reports.length === 1 ? 'отчёт' : reports.length < 5 ? 'отчёта' : 'отчётов';
+  return { headline: `${reports.length} ${word} за неделю`, highlights, wins };
 }
 
 /** Вопросы на экране записи, если не знаешь, с чего начать. */

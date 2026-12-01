@@ -15,8 +15,7 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 75
     env:
-      # Симулятор считает нейросеть на процессоре облачного Мака: сроки длиннее, шаги нейросети пишутся в журнал.
-      EXPO_PUBLIC_SLOW_MODEL: '1'
+      EXPO_PUBLIC_TEST_SERVER: 'http://localhost:8787/macros/s/TEST/exec'
       MAESTRO_CLI_NO_ANALYTICS: '1'
       MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED: 'true'
     steps:
@@ -50,6 +49,16 @@ jobs:
       - name: Generate iOS project
         if: steps.appcache.outputs.cache-hit != 'true'
         run: npx expo prebuild --platform ios --no-install --clean
+
+      - name: Allow local networking on simulator
+        if: steps.appcache.outputs.cache-hit != 'true'
+        run: |
+          PLIST=$(ls ios/*/Info.plist | grep -v '^ios/Pods/' | head -n 1)
+          test -n "$PLIST"
+          /usr/libexec/PlistBuddy -c 'Print :NSAppTransportSecurity' "$PLIST" >/dev/null 2>&1 || \
+            /usr/libexec/PlistBuddy -c 'Add :NSAppTransportSecurity dict' "$PLIST"
+          /usr/libexec/PlistBuddy -c 'Set :NSAppTransportSecurity:NSAllowsLocalNetworking true' "$PLIST" || \
+            /usr/libexec/PlistBuddy -c 'Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true' "$PLIST"
 
       - name: Install CocoaPods
         if: steps.appcache.outputs.cache-hit != 'true'

@@ -1,0 +1,28 @@
+appId: com.itogi.app
+name: 02 Подключение сервера из первого запуска
+---
+- tapOn: "Подключить"
+- extendedWaitUntil:
+    visible: "Настройки"
+    timeout: 15000
+- scrollUntilVisible:
+    element:
+      text: "Ссылка на сервер"
+    direction: DOWN
+- tapOn: "Ссылка на сервер"
+- inputText: "http://localhost:8787/macros/s/TEST/exec?k=test"
+- hideKeyboard
+- tapOn: "Подключить"
+- extendedWaitUntil:
+    visible: "Сервер подключён ✓"
+    timeout: 30000
+- takeScreenshot: 02-01-connected
+- scrollUntilVisible:
+    element:
+      text: "Закрыть настройки"
+    direction: UP
+- tapOn: "Закрыть настройки"
+- extendedWaitUntil:
+    visible: "✓ Готово"
+    timeout: 15000
+- takeScreenshot: 02-02-onboarding

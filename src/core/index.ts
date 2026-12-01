@@ -6,4 +6,4 @@ export * from './reminders.ts';
 export * from './prompts.ts';
 export * from './week.ts';
 export * from './store.ts';
-export * from './models.ts';
+export * from './server.ts';

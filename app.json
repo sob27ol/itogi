@@ -36,14 +36,7 @@
           "speechRecognitionPermission": "Распознавание речи превращает рассказ в текст отчёта на телефоне."
         }
       ],
-      [
-        "llama.rn",
-        {
-          "enableEntitlements": false,
-          "enableOpenCLAndHexagon": false,
-          "forceCxx20": true
-        }
-      ]
+      "expo-secure-store"
     ]
   }
 }

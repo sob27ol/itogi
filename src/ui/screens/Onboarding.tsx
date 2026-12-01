@@ -6,14 +6,14 @@ import { Pet } from '../Pet';
 type Props = {
     petName: string;
     granted: { notifications: boolean; speech: boolean };
-    modelReady: boolean;
+    serverReady: boolean;
     onNotification: () => void;
     onSpeech: () => void;
     onSettings: () => void;
     onStart: () => void;
 };
 export function Onboarding(props: Props) {
-    const { petName, granted, modelReady, onNotification, onSpeech, onSettings, onStart } = props;
+    const { petName, granted, serverReady, onNotification, onSpeech, onSettings, onStart } = props;
     const done = <Text style={s.gold}>✓ Готово</Text>;
     return <ScrollView contentContainerStyle={s.onboarding}>
         <Text style={s.eyebrow}>ПЕРВЫЙ ОГОНЁК</Text>
@@ -30,8 +30,8 @@ export function Onboarding(props: Props) {
         {granted.speech ? done : <SmallButton title="Разрешить" onPress={onSpeech}/>}
         </View>
         <View style={s.setupRow}>
-        <Text style={s.body}>Нейросеть для отчётов</Text>
-        {modelReady ? done : <SmallButton title="Настроить" onPress={onSettings}/>}
+        <Text style={s.body}>Сервер для разбора</Text>
+        {serverReady ? done : <SmallButton title="Подключить" onPress={onSettings}/>}
         </View>
         <Text style={s.caption}>Каждый шаг можно пропустить</Text>
         </View>

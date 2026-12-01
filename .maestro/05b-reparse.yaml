@@ -1,0 +1,63 @@
+appId: com.itogi.app
+name: 05b Повторный разбор записи
+---
+- tapOn: "Настройки"
+- scrollUntilVisible:
+    element:
+      text: "Отключить"
+    direction: DOWN
+- tapOn: "Отключить"
+- scrollUntilVisible:
+    element:
+      text: "Закрыть настройки"
+    direction: UP
+- tapOn: "Закрыть настройки"
+- tapOn: "Добавить к сегодня"
+- tapOn:
+    text: "Печатать вместо голоса"
+    optional: true
+- inputText: >-
+    Сегодня я разобрал старые коробки в комнате, нашёл фотографии из поездки и аккуратно сложил всё на полку. Завтра
+    покажу фотографии другу.
+- tapOn: "Готово"
+- extendedWaitUntil:
+    visible: ".*подключи сервер.*"
+    timeout: 60000
+- scrollUntilVisible:
+    element:
+      text: "Подключи сервер в настройках, чтобы разобрать запись"
+    direction: DOWN
+- tapOn: "Сохранить"
+- extendedWaitUntil:
+    visible: "Класс!"
+    timeout: 15000
+- tapOn: "Класс!"
+- tapOn: "Настройки"
+- scrollUntilVisible:
+    element:
+      text: "Ссылка на сервер"
+    direction: DOWN
+- tapOn: "Ссылка на сервер"
+- inputText: "http://localhost:8787/macros/s/TEST/exec?k=test"
+- hideKeyboard
+- tapOn: "Подключить"
+- extendedWaitUntil:
+    visible: "Сервер подключён ✓"
+    timeout: 30000
+- scrollUntilVisible:
+    element:
+      text: "Закрыть настройки"
+    direction: UP
+- tapOn: "Закрыть настройки"
+- tapOn: "СЕГОДНЯ.*"
+- scrollUntilVisible:
+    element:
+      text: "Разобрать нейросетью"
+    direction: DOWN
+- tapOn: "Разобрать нейросетью"
+- extendedWaitUntil:
+    notVisible: "Разбираю…"
+    timeout: 60000
+- assertNotVisible: "Разобрать нейросетью"
+- assertVisible: ".*разобрал старые коробки.*"
+- tapOn: "Готово"

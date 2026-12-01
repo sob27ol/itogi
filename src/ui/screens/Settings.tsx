@@ -1,17 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { AppState as NativeAppState, Linking, Modal, Platform, Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import { cleanPetName, cleanWords, defaultModel, formatTime, LIGHT_MODEL_WARNING, parseTime, updateSettings } from '../../core/index';
-import type { AppState, VoiceModelId } from '../../core/index';
-import { cancelModelDownload, deleteModel, downloadModel, getModelSafety, getModelStatus, pauseModelDownload, resetModelSafety,
-  resumeModelDownload, subscribeModelDownload, totalMemory } from '../../native/llm';
-import type { ModelDownloadState } from '../../native/llm';
+import { cleanPetName, cleanWords, formatTime, parseTime, updateSettings } from '../../core/index';
+import type { AppState, ServerLink } from '../../core/index';
+import { connectServer, disconnectServer, getServer } from '../../native/server';
 import { pickBackup, shareBackup } from '../../native/backup';
 import { notificationPermissionDenied, requestNotificationPermission } from '../../native/notify';
 import { Button, colors, styles } from '../components/secondary';
 import type { DemoPreset, SettingsProps } from '../components/secondaryTypes';
 import { BackTap } from './BackTap';
-export function Settings({ state, onUpdateState, onClose, onDemo, actions }: SettingsProps) {
+export function Settings({ state, onUpdateState, onClose, onDemo, actions, onServerChange }: SettingsProps) {
     const [showTime, setShowTime] = useState(false);
     const [showBackTap, setShowBackTap] = useState(false);
     const [copied, setCopied] = useState(false);
@@ -19,8 +17,30 @@ export function Settings({ state, onUpdateState, onClose, onDemo, actions }: Set
     const [backup, setBackup] = useState<AppState | null>(null);
     const [message, setMessage] = useState('');
     const [notificationsDenied, setNotificationsDenied] = useState(false);
-    const [safety, setSafety] = useState(getModelSafety);
-    const lastFailure = safety.failures[safety.failures.length - 1];
+    const [server, setServer] = useState<ServerLink | null>(null);
+    const [link, setLink] = useState('');
+    const [serverError, setServerError] = useState('');
+    const [checking, setChecking] = useState(false);
+    useEffect(() => { void getServer().then(value => {
+        setServer(value);
+        onServerChange?.(!!value);
+    }).catch(() => undefined); }, []);
+    const connect = async () => {
+        setChecking(true);
+        setServerError('');
+        try {
+            const value = await connectServer(link);
+            setServer(value);
+            setLink('');
+            onServerChange?.(true);
+        } catch (error) {
+            setServerError(error instanceof Error ? error.message : 'Не получилось подключить сервер');
+        } finally { setChecking(false); }
+    };
+    const disconnect = async () => {
+        try { await disconnectServer(); setServer(null); onServerChange?.(false); }
+        catch { setServerError('Не получилось отключить сервер'); }
+    };
     const patch = (value: Partial<AppState['settings']>) => onUpdateState(updateSettings(state, value));
     const savePetName = () => {
         const name = cleanPetName(petName);
@@ -43,21 +63,6 @@ export function Settings({ state, onUpdateState, onClose, onDemo, actions }: Set
     useEffect(() => {
         setWords(state.settings.words.join(', '));
     }, [state.settings.words]);
-    const chosen = state.settings.model ?? defaultModel(totalMemory);
-    const [model, setModel] = useState<ModelDownloadState>(() => ({
-        id: chosen,
-        status: getModelStatus(chosen)
-    }));
-    useEffect(() => {
-        setModel({
-            id: chosen,
-            status: getModelStatus(chosen)
-        });
-        return subscribeModelDownload(update => {
-            if (update.id === chosen)
-                setModel(update);
-        });
-    }, [chosen]);
     useEffect(() => {
         if (Platform.OS === 'web')
             return;
@@ -75,10 +80,6 @@ export function Settings({ state, onUpdateState, onClose, onDemo, actions }: Set
         setMessage('');
         void action().catch(error => setMessage(error instanceof Error ? error.message : 'Не получилось выполнить действие'));
     };
-    const progress = model.progress?.totalBytes ? ` ${Math.round(model.progress.bytesWritten / model.progress.totalBytes * 100)} %` : '';
-    const status = model.status === 'ready' ? 'Готова' : model.status === 'missing' ?
-      `Не скачана · ${chosen === 'qwen35-4b' ? '2,7' : '1,3'} ГБ` :
-      `${model.status === 'paused' ? 'Пауза' : 'Скачивается'}${progress}`;
     const date = new Date();
     date.setHours(Math.floor(parseTime(state.settings.reminderTime) / 60), parseTime(state.settings.reminderTime) % 60, 0, 0);
     return <ScrollView contentContainerStyle={styles.content}>
@@ -140,37 +141,29 @@ export function Settings({ state, onUpdateState, onClose, onDemo, actions }: Set
       </View>
       <Text style={styles.section}>Свои слова</Text>
       <View style={styles.card}>
-        <TextInput accessibilityLabel="Свои слова" value={words} onChangeText={setWords} placeholder="Например: Катя, Figma, Озон"
+        <TextInput accessibilityLabel="Свои слова" value={words} onChangeText={setWords} placeholder="Например: Лада, проект Маяк"
           placeholderTextColor={colors.muted} multiline submitBehavior="blurAndSubmit" returnKeyType="done" onBlur={saveWords}
           onSubmitEditing={saveWords} style={[styles.petNameInput, { minHeight: 64, textAlignVertical: 'top' }]}/>
-        <Text style={styles.caption}>Имена и названия через запятую: так голос и нейросеть напишут их правильно. Хранятся только на телефоне</Text>
+        <Text style={styles.caption}>
+          Имена и названия через запятую: так голос и нейросеть напишут их правильно. Хранятся только на телефоне
+        </Text>
       </View>
-      <Text style={styles.section}>Нейросеть</Text>
-        <View style={styles.card}>
-        <Text style={styles.headline}>{actions?.modelStatus ?? status}</Text>
-        <View style={styles.modelChoices}>{(['qwen35-4b', 'qwen35-2b'] as VoiceModelId[]).map(id => <Pressable key={id}
-          disabled={model.status === 'downloading' || model.status === 'paused'} onPress={() => patch({
-                    model: id
-                })} style={[styles.modelChoice, chosen === id && styles.selected]}>
-        <Text style={styles.body}>{id === 'qwen35-4b' ? 'Точная' : 'Лёгкая'}</Text>
-        </Pressable>)}</View>{chosen === 'qwen35-2b' && <Text style={styles.caption}>{LIGHT_MODEL_WARNING}</Text>}<Text
-          style={styles.caption}>Скачивай по Wi-Fi</Text>{model.error && <Text style={styles.caption}>{model.error}</Text>}
-        {model.status === 'missing' && <Button title="Скачать" onPress={() => actions?.downloadModel ? actions.downloadModel() :
-          run(() => downloadModel(chosen))}/>}
-        {model.status === 'ready' && <Button title="Удалить" secondary onPress={() => actions?.removeModel ? actions.removeModel() :
-          run(() => deleteModel(chosen))}/>}
-        {model.status === 'downloading' && <Button title="Пауза" secondary onPress={() => run(pauseModelDownload)}/>}
-        {model.status === 'paused' && <Button title="Продолжить" secondary onPress={() => run(resumeModelDownload)}/>}
-        {(model.status === 'downloading' || model.status === 'paused') && <Button title="Отменить скачивание" secondary
-          onPress={cancelModelDownload}/>}
-        {lastFailure && <Text style={styles.caption}>
-          {`Сбой ${new Date(lastFailure.at).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}: ${
-            lastFailure.step === 'load' ? 'при загрузке' : 'при разборе'}, ${lastFailure.gpu ? 'видеоядро' : 'процессор'}, ${
-            lastFailure.id === 'qwen35-4b' ? 'Точная' : 'Лёгкая'}. ${safety.disabled ? 'Нейросеть отключена.' : safety.gpu ? ''
-            : 'Сейчас разбор идёт на процессоре.'}`}
-        </Text>}
-        {(safety.disabled || !safety.gpu) && <Button title={safety.disabled ? 'Включить нейросеть снова' : 'Снова попробовать видеоядро'}
-          secondary onPress={() => run(async () => setSafety(await resetModelSafety()))}/>}
+      <Text style={styles.section}>Разбор рассказов</Text>
+      <View style={styles.card}>
+        {server ? <>
+          <Text style={styles.headline}>Сервер подключён ✓</Text>
+          <Text style={styles.caption}>script.google.com/…/exec</Text>
+          <Button title="Отключить" secondary onPress={() => void disconnect()}/>
+        </> : <>
+          <TextInput accessibilityLabel="Ссылка на сервер" value={link} onChangeText={setLink}
+            placeholder="https://script.google.com/macros/s/…/exec?k=…" placeholderTextColor={colors.muted}
+            autoCapitalize="none" autoCorrect={false} keyboardType="url" textContentType="URL" style={styles.petNameInput}/>
+          <Button title={checking ? 'Проверяю…' : 'Подключить'} disabled={checking} onPress={() => void connect()}/>
+        </>}
+        {!!serverError && <Text style={styles.caption}>{serverError}</Text>}
+        <Text style={styles.caption}>
+          Рассказ уходит на твой сервер „Мои задачи“ и в Claude. Ключ нейросети хранится на сервере, не в телефоне.
+        </Text>
       </View>
       <View style={styles.card}>
         <SettingToggle title="Звук" value={state.settings.sound} onChange={v => patch({
