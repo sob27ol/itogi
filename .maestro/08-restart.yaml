@@ -1,0 +1,11 @@
+appId: com.itogi.app
+name: 08 Перезапуск - данные и имя на месте
+---
+- stopApp
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Малыш Лучик"
+    timeout: 30000
+- assertVisible: "Сегодня записан ✓"
+- takeScreenshot: 08-01-after-restart

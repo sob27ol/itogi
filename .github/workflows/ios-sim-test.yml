@@ -1,0 +1,92 @@
+# Проверка «Итогов» на симуляторе iPhone в облаке: сборка для симулятора, сценарии Maestro (нажимают кнопки как человек),
+# снимки экрана, видео и журнал приложения. Результаты лежат в ветке sim-results одним коммитом: ПК забирает их git fetch.
+name: iOS simulator test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [sim-test]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 75
+    env:
+      # Симулятор считает нейросеть на процессоре облачного Мака: сроки длиннее, шаги нейросети пишутся в журнал.
+      EXPO_PUBLIC_SLOW_MODEL: '1'
+      MAESTRO_CLI_NO_ANALYTICS: '1'
+      MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED: 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Готовая сборка для симулятора хранится между прогонами: если менялись только сценарии, она не пересобирается.
+      - id: appcache
+        uses: actions/cache@v4
+        with:
+          path: build/Build/Products/Release-iphonesimulator/Itogi.app
+          key: sim-app-${{ hashFiles('package-lock.json', 'app.json', 'App.tsx', 'index.ts', 'src/**', 'assets/**') }}
+
+      - name: Install JS dependencies
+        if: steps.appcache.outputs.cache-hit != 'true'
+        run: npm ci
+
+      - name: Generate iOS project
+        if: steps.appcache.outputs.cache-hit != 'true'
+        run: npx expo prebuild --platform ios --no-install --clean
+
+      - name: Install CocoaPods
+        if: steps.appcache.outputs.cache-hit != 'true'
+        run: cd ios && pod install
+
+      - name: Build for simulator
+        if: steps.appcache.outputs.cache-hit != 'true'
+        run: |
+          WS=$(ls -d ios/*.xcworkspace | head -n 1)
+          SCHEME=$(basename "$WS" .xcworkspace)
+          xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            | tail -n 60
+          test "${PIPESTATUS[0]}" -eq 0
+
+      - name: Install Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Run simulator scenarios
+        run: bash .maestro/run.sh
+
+      - name: Publish results to branch sim-results
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p sim-out
+          echo "job: ${{ job.status }}, commit ${GITHUB_SHA::7}" > sim-out/status.txt
+          cd sim-out
+          find . -type f -size +90M -delete
+          git init -q -b sim-results
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Проверка на симуляторе из ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" sim-results

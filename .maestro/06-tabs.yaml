@@ -1,0 +1,19 @@
+appId: com.itogi.app
+name: 06 История, итог недели через нейросеть, победы
+---
+- tapOn: "История"
+- takeScreenshot: 06-01-history
+- tapOn: "Итоги"
+- takeScreenshot: 06-02-weeks
+- runFlow:
+    when:
+      visible: "Собрать сейчас"
+    commands:
+      - tapOn: "Собрать сейчас"
+      - extendedWaitUntil:
+          visible: "Поделиться"
+          timeout: 1200000
+      - takeScreenshot: 06-03-week-built
+- tapOn: "Победы"
+- takeScreenshot: 06-04-wins
+- tapOn: "Вечер"

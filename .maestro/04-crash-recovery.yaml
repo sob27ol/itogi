@@ -1,0 +1,51 @@
+appId: com.itogi.app
+name: 04 Приложение закрыто посреди разбора — запись не теряется
+---
+- tapOn: "Добавить к сегодня"
+- extendedWaitUntil:
+    visible: "Готово"
+    timeout: 15000
+- takeScreenshot: 04-01-voice-screen
+- tapOn:
+    text: "Печатать вместо голоса"
+    optional: true
+- inputText: "Вечером ещё созвонился с бухгалтером по налогам, договорились перенести отчёт на пятницу, а потом полчаса гулял с собакой в парке у дома."
+- tapOn: "Готово"
+- extendedWaitUntil:
+    visible: ".*пишет отчёт.*"
+    timeout: 15000
+- takeScreenshot: 04-02-writing-before-kill
+- stopApp
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: ".*Прошлая запись сохранилась.*"
+    timeout: 30000
+- takeScreenshot: 04-03-recovered-toast
+- tapOn: "СЕГОДНЯ.*"
+- scrollUntilVisible:
+    element:
+      text: "Как было сказано.*"
+    direction: DOWN
+- tapOn: "Как было сказано.*"
+- scrollUntilVisible:
+    element:
+      text: ".*бухгалтером.*"
+    direction: DOWN
+- takeScreenshot: 04-04-entry-kept
+- tapOn: "Готово"
+- tapOn: "Настройки"
+- scrollUntilVisible:
+    element:
+      text: "Сбой.*"
+    direction: DOWN
+- takeScreenshot: 04-05-settings-failure
+- tapOn:
+    text: "Снова попробовать видеоядро"
+    optional: true
+- takeScreenshot: 04-06-gpu-restored
+- scrollUntilVisible:
+    element:
+      text: "Закрыть настройки"
+    direction: UP
+- tapOn: "Закрыть настройки"

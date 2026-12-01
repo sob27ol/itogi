@@ -1,0 +1,47 @@
+appId: com.itogi.app
+name: 07 Настройки - имя питомца, время напоминания, копия данных
+---
+- tapOn: "Настройки"
+- extendedWaitUntil:
+    visible: "Имя питомца"
+    timeout: 15000
+- takeScreenshot: 07-01-settings
+- tapOn: "Космик"
+- eraseText: 20
+- inputText: "Лучик"
+- pressKey: Enter
+- takeScreenshot: 07-02-renamed
+- tapOn: "Первое напоминание.*"
+- takeScreenshot: 07-03-time-picker
+- tapOn: "Первое напоминание.*"
+- scrollUntilVisible:
+    element:
+      text: "Сохранить копию"
+    direction: DOWN
+- tapOn: "Сохранить копию"
+- extendedWaitUntil:
+    visible: "Close|Закрыть|Cancel"
+    timeout: 15000
+    optional: true
+- takeScreenshot: 07-04-share-sheet
+- runFlow:
+    when:
+      visible: "Close"
+    commands:
+      - tapOn: "Close"
+- runFlow:
+    when:
+      notVisible: "Сохранить копию"
+    commands:
+      - swipe:
+          start: 50%, 40%
+          end: 50%, 95%
+- scrollUntilVisible:
+    element:
+      text: "Закрыть настройки"
+    direction: UP
+- tapOn: "Закрыть настройки"
+- extendedWaitUntil:
+    visible: "Малыш Лучик"
+    timeout: 15000
+- takeScreenshot: 07-05-home-renamed

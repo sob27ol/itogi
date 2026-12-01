@@ -1,0 +1,55 @@
+appId: com.itogi.app
+name: 09b Ответ одной фразой прямо из уведомления
+---
+- swipe:
+    start: 25%, 0%
+    end: 25%, 70%
+- extendedWaitUntil:
+    visible: ".*Как прошёл день.*"
+    timeout: 20000
+- takeScreenshot: 09-01-notification-center
+# Действия уведомления раскрываются долгим нажатием. Если симулятор его не принял, запасной путь: свайп влево и «Просмотреть».
+- longPressOn:
+    id: "NotificationShortLookView"
+- extendedWaitUntil:
+    visible: "Одной фразой"
+    timeout: 5000
+    optional: true
+- runFlow:
+    when:
+      notVisible: "Одной фразой"
+    commands:
+      - swipe:
+          from:
+            id: "NotificationShortLookView"
+          direction: LEFT
+      - takeScreenshot: 09-02a-swiped
+      - runFlow:
+          when:
+            visible: "View|Просмотреть"
+          commands:
+            - tapOn: "View|Просмотреть"
+      - extendedWaitUntil:
+          visible: "Одной фразой"
+          timeout: 5000
+          optional: true
+- takeScreenshot: 09-02-actions
+- tapOn: "Одной фразой"
+- inputText: "Вечером посмотрел фильм"
+- takeScreenshot: 09-03-quick-reply
+- tapOn: "Сохранить"
+- takeScreenshot: 09-04-after-send
+- pressKey: Home
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Добавить к сегодня"
+    timeout: 30000
+- tapOn: "СЕГОДНЯ.*"
+- scrollUntilVisible:
+    element:
+      text: ".*посмотрел фильм.*"
+    direction: DOWN
+    timeout: 20000
+- takeScreenshot: 09-05-quick-saved
+- tapOn: "Готово"

@@ -1,0 +1,29 @@
+appId: com.itogi.app
+name: 01 Первый запуск и разрешения
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: unset
+- extendedWaitUntil:
+    visible: "Это Космик"
+    timeout: 60000
+- takeScreenshot: 01-01-first-launch
+- tapOn:
+    text: "Разрешить"
+    index: 0
+- tapOn:
+    text: "Allow|OK"
+    optional: true
+- extendedWaitUntil:
+    visible: "✓ Готово"
+    timeout: 15000
+- takeScreenshot: 01-02-notifications-allowed
+- tapOn: "Разрешить"
+- tapOn:
+    text: "Allow|OK"
+    optional: true
+- tapOn:
+    text: "Allow|OK"
+    optional: true
+- takeScreenshot: 01-03-speech-allowed

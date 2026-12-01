@@ -1,0 +1,28 @@
+appId: com.itogi.app
+name: 05 Короткая запись, отчёт закрыт крестиком — запись остаётся
+---
+- tapOn: "Добавить к сегодня"
+- extendedWaitUntil:
+    visible: "Готово"
+    timeout: 15000
+- tapOn:
+    text: "Печатать вместо голоса"
+    optional: true
+- inputText: "Купил продукты на неделю"
+- tapOn: "Готово"
+- extendedWaitUntil:
+    visible: "Сохранить"
+    timeout: 60000
+- takeScreenshot: 05-01-merged-report
+- tapOn: "Закрыть"
+- extendedWaitUntil:
+    visible: "Добавить к сегодня"
+    timeout: 15000
+- takeScreenshot: 05-02-home-after-close
+- tapOn: "СЕГОДНЯ.*"
+- scrollUntilVisible:
+    element:
+      text: ".*продукты.*"
+    direction: DOWN
+- takeScreenshot: 05-03-kept-after-close
+- tapOn: "Готово"

@@ -1,0 +1,5 @@
+appId: com.itogi.app
+name: 09a Приложение уходит в фон перед уведомлением
+---
+- pressKey: Home
+- takeScreenshot: 09-00-home-screen

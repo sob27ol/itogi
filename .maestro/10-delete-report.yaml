@@ -1,0 +1,20 @@
+appId: com.itogi.app
+name: 10 Удаление отчёта
+---
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Добавить к сегодня"
+    timeout: 30000
+- tapOn: "СЕГОДНЯ.*"
+- scrollUntilVisible:
+    element:
+      text: "Удалить отчёт"
+    direction: DOWN
+- tapOn: "Удалить отчёт"
+- takeScreenshot: 10-01-confirm
+- tapOn: "Удалить"
+- extendedWaitUntil:
+    visible: "Сегодня ещё не записан"
+    timeout: 15000
+- takeScreenshot: 10-02-after-delete

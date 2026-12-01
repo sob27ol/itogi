@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "Itogi",
+    "slug": "itogi-app",
+    "version": "0.1.0",
+    "scheme": "itogi",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0A1F",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.itogi.app",
+      "infoPlist": {
+        "CFBundleDisplayName": "Итоги",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "@react-native-community/datetimepicker",
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
+        }
+      ],
+      "expo-background-task",
+      "expo-sharing",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Итоги слушают микрофон только пока ты рассказываешь о дне.",
+          "speechRecognitionPermission": "Распознавание речи превращает рассказ в текст отчёта на телефоне."
+        }
+      ],
+      [
+        "llama.rn",
+        {
+          "enableEntitlements": false,
+          "enableOpenCLAndHexagon": false,
+          "forceCxx20": true
+        }
+      ]
+    ]
+  }
+}
