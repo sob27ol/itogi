@@ -1,0 +1,15 @@
+Running on iPhone 17 Pro Max - iOS 26.5 - C7E47F48-6A76-4B9F-AC71-6B8190967A94
+ > Flow 02 Подключение сервера из первого запуска
+Tap on "Подключить"... COMPLETED
+Assert that "Настройки" is visible... COMPLETED
+Scrolling DOWN until "Ссылка на сервер" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Ссылка на сервер"... COMPLETED
+Input text http://localhost:8787/macros/s/TEST/exec?k=test... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Подключить"... COMPLETED
+Assert that "Сервер подключён ✓" is visible... COMPLETED
+Take screenshot 02-01-connected... COMPLETED
+Scrolling UP until "Закрыть настройки" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Закрыть настройки"... COMPLETED
+Assert that "✓ Готово" is visible... COMPLETED
+Take screenshot 02-02-onboarding... COMPLETED

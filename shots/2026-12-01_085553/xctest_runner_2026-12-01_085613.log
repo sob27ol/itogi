@@ -1,0 +1,64 @@
+2026-12-01 08:56:22.098 xcodebuild[72332:208074] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-01 08:56:22.147 xcodebuild[72332:208074] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:C7E47F48-6A76-4B9F-AC71-6B8190967A94, OS:26.52026-12-01 08:56:50.262983+0300 maestro-driver-iosUITests-Runner[73167:210339] [Default] Running tests...
+2026-12-01 08:56:50.685753+0300 maestro-driver-iosUITests-Runner[73167:210339] snapshotKeyHonorModalViews configured to value: (null)
+    t =      nans Interface orientation chang** BUILD INTERRUPTED **
+e 'Selected tests' started at 2026-12-01 08:56:56.512.
+Test Suite 'maestro-driver-iosUITests.xctest' started at 2026-12-01 08:56:56.516.
+Test Suite 'SwipeRouteHandlerV2ClassificationTests' started at 2026-12-01 08:56:56.518.
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testClassifiedTimeoutPreservesTheRealMessage]' started.
+    t =     0.01s Start Test at 2026-12-01 08:56:56.527
+    t =     0.01s Set Up
+    t =     0.02s Tear Down
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testClassifiedTimeoutPreservesTheRealMessage]' passed (0.015 seconds).
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testMainThreadBusyIsClassifiedAsTimeout]' started.
+    t =     0.00s Start Test at 2026-12-01 08:56:56.542
+    t =     0.00s Set Up
+    t =     0.00s Tear Down
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testMainThreadBusyIsClassifiedAsTimeout]' passed (0.006 seconds).
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testTimeoutMessageWithWrongDomainStaysInternal]' started.
+    t =     0.03s Start Test at 2026-12-01 08:56:56.582
+    t =     0.04s Set Up
+    t =     0.04s Tear Down
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testTimeoutMessageWithWrongDomainStaysInternal]' passed (0.041 seconds).
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testUIQueryTimeoutIsClassifiedAsTimeout]' started.
+    t =     0.00s Start Test at 2026-12-01 08:56:56.591
+    t =     0.00s Set Up
+    t =     0.01s Tear Down
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testUIQueryTimeoutIsClassifiedAsTimeout]' passed (0.007 seconds).
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testUnrelatedXCTFutureErrorStaysInternal]' started.
+    t =     0.00s Start Test at 2026-12-01 08:56:56.598
+    t =     0.00s Set Up
+    t =     0.01s Tear Down
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testUnrelatedXCTFutureErrorStaysInternal]' passed (0.044 seconds).
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testXCTFutureCode1000WithUnrelatedMessageStaysInternal]' started.
+    t =     0.00s Start Test at 2026-12-01 08:56:56.643
+    t =     0.00s Set Up
+    t =     0.00s Tear Down
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testXCTFutureCode1000WithUnrelatedMessageStaysInternal]' passed (0.002 seconds).
+Test Suite 'SwipeRouteHandlerV2ClassificationTests' passed at 2026-12-01 08:56:56.645.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.115 (0.127) seconds
+Test Suite 'maestro_driver_iosUITests' started at 2026-12-01 08:56:56.645.
+    t =      nans Suite Set Up
+Test Case '-[maestro_driver_iosUITests.maestro_driver_iosUITests testHttpServer]' started.
+    t =     0.02s Start Test at 2026-12-01 08:56:56.669
+    t =     0.03s Set Up
+2026-12-01 08:56:56.675241+0300 maestro-driver-iosUITests-Runner[73167:211166] [maestro_driver_iosUITests] Will start HTTP server
+2026-12-01 08:56:56.950387+0300 maestro-driver-iosUITests-Runner[73167:211484] [FlyingFox] starting server 127.0.0.1:63110
+2026-12-01 08:56:57.190712+0300 maestro-driver-iosUITests-Runner[73167:211484] [FlyingFox] <127.0.0.1> open connection
+2026-12-01 08:56:57.231443+0300 maestro-driver-iosUITests-Runner[73167:211164] [FlyingFox] <127.0.0.1> request: GET /status
+2026-12-01 08:56:57.792415+0300 maestro-driver-iosUITests-Runner[73167:211166] [FlyingFox] <127.0.0.1> open connection
+2026-12-01 08:56:57.799079+0300 maestro-driver-iosUITests-Runner[73167:211168] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =     1.15s Getting device orientation
+2026-12-01 08:57:03.394549+0300 maestro-driver-iosUITests-Runner[73167:210339] Using singleton test manager
+2026-12-01 08:57:03.423152+0300 maestro-driver-iosUITests-Runner[73167:210339] Detected running apps: ["com.itogi.app"]
+    t =     6.79s Getting device orientation
+    t =     6.79s Find the Application 'com.itogi.app'
+2026-12-01 08:57:03.710767+0300 maestro-driver-iosUITests-Runner[73167:210339] Device orientation is 1
+objc[73167]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109d64310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a9a8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-01 08:57:06.029948+0300 maestro-driver-iosUITests-Runner[73167:211164] [FlyingFox] <127.0.0.1> request: POST /pressButton
+    t =     9.39s Pressing Home button
+2026-12-01 08:57:07.321000+0300 maestro-driver-iosUITests-Runner[73167:211164] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-01 08:57:09.635956+0300 maestro-driver-iosUITests-Runner[73167:211168] [FlyingFox] <127.0.0.1> request: GET /screenshot
+2026-12-01 08:57:18.781320+0300 maestro-driver-iosUITests-Runner[73167:211168] [FlyingFox] <127.0.0.1> request: GET /status

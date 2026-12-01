@@ -1,0 +1,4 @@
+{
+  "aps":{"alert":{"title":"Как прошёл день?","body":"Ответь одной фразой"},"category":"evening","sound":"default"},
+  "body":{"reportDate":"2026-12-01"}
+}

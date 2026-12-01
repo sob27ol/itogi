@@ -1,0 +1,188 @@
+08:55:53.754 [ INFO] maestro.cli.report.TestDebugReporter.logSystemInfo: Debug output path: /Users/runner/work/itogi/itogi/sim-out/maestro/09a-to-background/.maestro/tests/2026-12-01_085553
+08:55:53.756 [DEBUG] io.micrometer.common.util.internal.logging.InternalLoggerFactory.newDefaultFactory: Using SLF4J as the default logging framework
+08:55:53.759 [ INFO] MAESTRO.logSystemInfo: ---- System Info ----
+08:55:53.759 [ INFO] MAESTRO.logSystemInfo: Maestro Version: 2.13.0
+08:55:53.760 [ INFO] MAESTRO.logSystemInfo: CI: github
+08:55:53.761 [ INFO] MAESTRO.logSystemInfo: OS Name: Mac OS X
+08:55:53.761 [ INFO] MAESTRO.logSystemInfo: OS Version: 26.7.2
+08:55:53.761 [ INFO] MAESTRO.logSystemInfo: Architecture: aarch64
+08:55:53.762 [ INFO] MAESTRO.logSystemInfo: Java Version: 17
+08:55:53.959 [ INFO] MAESTRO.logSystemInfo: Xcode Version: 26.6
+08:55:53.972 [ INFO] MAESTRO.logSystemInfo: Flutter Version: Undefined
+08:55:53.981 [ INFO] MAESTRO.logSystemInfo: Flutter Channel: Undefined
+08:55:53.982 [ INFO] MAESTRO.logSystemInfo: ---------------------
+08:56:10.746 [ INFO] maestro.cli.command.TestCommand.runShardSuite: [shard 1] Selected device C7E47F48-6A76-4B9F-AC71-6B8190967A94 using port 63110 with execution plan ExecutionPlan(flowsToRun=[/Users/runner/work/itogi/itogi/.maestro/09a-to-background.yaml], sequence=FlowSequence(flows=[], continueOnFailure=true), workspaceConfig=WorkspaceConfig(flows=null, includeTags=null, excludeTags=null, executionOrder=null, baselineBranch=null, notifications=null, disableRetries=false, platform=PlatformConfiguration(android=AndroidConfiguration(disableAnimations=false), ios=IOSConfiguration(disableAnimations=false, snapshotKeyHonorModalViews=null)), testOutputDir=null))
+08:56:13.027 [TRACE] ios.xctest.XCTestIOSDevice.open: Opening a connection
+08:56:13.027 [TRACE] xcuitest.XCTestDriverClient.restartXCTestRunner: Restarting XCTest Runner (uninstalling, installing and starting)
+08:56:13.037 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:13.073 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:13.073 [TRACE] xcuitest.XCTestDriverClient.restartXCTestRunner: XCTest Runner uninstalled, will install and start it
+08:56:13.074 [ INFO] xcuitest.installer.LocalXCTestInstaller.start$lambda$3: start()
+08:56:13.074 [ INFO] xcuitest.installer.LocalXCTestInstaller.start$lambda$3: [Start] Install XCUITest runner on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:13.074 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:13.075 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:13.075 [ INFO] xcuitest.installer.IOSBuildProductsExtractor.extract: [Start] Writing build products
+08:56:13.193 [ INFO] xcuitest.installer.IOSBuildProductsExtractor.extract: [Done] Writing build products
+08:56:13.194 [ INFO] xcuitest.installer.IOSBuildProductsExtractor.extract: [Start] Writing maestro-driver-iosUITests-Runner app
+08:56:13.940 [ INFO] xcuitest.installer.IOSBuildProductsExtractor.extract: [Done] Writing maestro-driver-iosUITests-Runner app
+08:56:13.941 [ INFO] xcuitest.installer.IOSBuildProductsExtractor.extract: [Start] Writing maestro-driver-ios app
+08:56:13.963 [ INFO] xcuitest.installer.IOSBuildProductsExtractor.extract: [Done] Writing maestro-driver-ios app
+08:56:13.965 [ INFO] xcuitest.installer.LocalXCTestInstaller.startXCTestRunner: Installing driver with xcodebuild
+08:56:13.973 [ INFO] xcuitest.installer.LocalXCTestInstaller.startXCTestRunner: [Start] Running XcUITest with `xcodebuild test-without-building` with 63110 and config: IOSDriverConfig(prebuiltRunner=false, sourceDirectory=driver-iPhoneSimulator, context=CLI, snapshotKeyHonorModalViews=null)
+08:56:13.978 [ INFO] util.CommandLineUtils.runCommand: Running command line operation: [xcodebuild, test-without-building, -xctestrun, /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/C7E47F48-6A76-4B9F-AC71-6B8190967A9415402431358275696449/maestro-driver-ios-config.xctestrun, -destination, id=C7E47F48-6A76-4B9F-AC71-6B8190967A94, -derivedDataPath, /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/maestro_xctestrunner_xcodebuild_output11164860028991659862] with {TEST_RUNNER_PORT=63110}
+08:56:13.986 [ INFO] xcuitest.installer.LocalXCTestInstaller.startXCTestRunner: [Done] Running XcUITest with `xcodebuild test-without-building`
+08:56:13.986 [ INFO] xcuitest.installer.LocalXCTestInstaller.start$lambda$3: [Done] Install XCUITest runner on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:13.987 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:13.989 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:14.611 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:14.615 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:15.259 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:15.262 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:15.911 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:15.922 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:16.563 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:16.565 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:17.105 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:17.107 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:17.718 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:17.721 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:18.228 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:18.231 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:18.756 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:18.760 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:19.361 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:19.369 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:20.004 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:20.006 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:20.639 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:20.642 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:21.273 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:21.275 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:21.875 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:21.893 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:22.491 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:22.508 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:23.131 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:23.133 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:23.783 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:23.786 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:24.294 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:24.295 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:24.865 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:24.868 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:25.519 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:25.522 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:26.119 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:26.121 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:26.759 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:26.761 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:27.405 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:27.408 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:28.042 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:28.046 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:28.647 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:28.650 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:29.294 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:29.295 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:29.921 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:29.929 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:30.444 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:30.446 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:30.975 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:30.977 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:31.508 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:31.511 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:32.133 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:32.136 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:32.780 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:32.788 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:33.361 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:33.363 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:34.027 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:34.030 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:34.661 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:34.666 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:35.321 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:35.327 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:35.970 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:35.973 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:36.623 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:36.625 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:37.260 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:37.289 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:37.929 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:37.951 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:38.602 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:38.604 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:39.259 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:39.260 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:39.990 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:40.115 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:40.776 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:40.940 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:41.623 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:41.629 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:42.284 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:42.289 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:42.902 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:42.907 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:43.708 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:43.742 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:44.355 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:44.444 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:44.954 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:44.962 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:45.835 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:46.450 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:47.090 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:47.094 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:47.733 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:47.739 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:48.391 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:48.393 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:49.010 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:49.016 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:49.648 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:49.660 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:50.409 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:50.419 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:51.056 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:51.060 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:51.721 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:51.729 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:52.251 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:52.256 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:53.111 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:53.118 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:54.005 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:54.135 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:54.709 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:54.710 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:55.258 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:55.268 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:55.895 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:55.903 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:56.524 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:56.527 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:63110
+08:56:57.177 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:57.283 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Done] Perform XCUITest driver status check on C7E47F48-6A76-4B9F-AC71-6B8190967A94
+08:56:57.537 [ INFO] maestro.cli.runner.TestRunner.runSingle: Running flow 09a-to-background.yaml...
+08:56:57.693 [ INFO] maestro.Maestro.cachedDeviceInfo_delegate$lambda$0: Getting device info
+08:57:04.351 [ INFO] maestro.Maestro.cachedDeviceInfo_delegate$lambda$0: Got device info: DeviceInfo(platform=IOS, widthPixels=1320, heightPixels=2868, widthGrid=440, heightGrid=956)
+08:57:05.113 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$0: Define variables RUNNING
+08:57:05.337 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$11: Define variables metadata CommandMetadata(numberOfRuns=null, evaluatedCommand=MaestroCommand(defineVariablesCommand=DefineVariablesCommand(env={MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true, MAESTRO_CLI_NO_ANALYTICS=1, MAESTRO_FILENAME=09a-to-background, MAESTRO_DEVICE_UDID=C7E47F48-6A76-4B9F-AC71-6B8190967A94, MAESTRO_SHARD_ID=1, MAESTRO_SHARD_INDEX=0}, label=null, optional=false)), logMessages=[], insight=Insight(message=, level=NONE), aiReasoning=null, labeledCommand=null)
+08:57:05.339 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$2: Define variables COMPLETED
+08:57:05.344 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$0: Apply configuration RUNNING
+08:57:05.454 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$11: Apply configuration metadata CommandMetadata(numberOfRuns=null, evaluatedCommand=MaestroCommand(applyConfigurationCommand=ApplyConfigurationCommand(config=MaestroConfig(appId=com.itogi.app, name=09a Приложение уходит в фон перед уведомлением, tags=[], ext={}, onFlowStart=null, onFlowComplete=null, properties={}), label=null, optional=false)), logMessages=[], insight=Insight(message=, level=NONE), aiReasoning=null, labeledCommand=null)
+08:57:05.455 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$2: Apply configuration COMPLETED
+08:57:05.459 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$0: Press Home key RUNNING
+08:57:05.494 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$11: Press Home key metadata CommandMetadata(numberOfRuns=null, evaluatedCommand=MaestroCommand(pressKeyCommand=PressKeyCommand(code=HOME, label=null, optional=false)), logMessages=[], insight=Insight(message=, level=NONE), aiReasoning=null, labeledCommand=null)
+08:57:05.542 [ INFO] maestro.Maestro.pressKey: Pressing key HOME
+08:57:07.097 [ INFO] device.IOSDevice.invoke-F9mIFpk: Waiting for animation to end with timeout 3000
+08:57:09.579 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$2: Press Home key COMPLETED
+08:57:09.587 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$0: Take screenshot 09-00-home-screen RUNNING
+08:57:09.608 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$11: Take screenshot 09-00-home-screen metadata CommandMetadata(numberOfRuns=null, evaluatedCommand=MaestroCommand(takeScreenshotCommand=TakeScreenshotCommand(path=09-00-home-screen, cropOn=null, label=null, optional=false)), logMessages=[], insight=Insight(message=, level=NONE), aiReasoning=null, labeledCommand=null)
+08:57:09.623 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+08:57:09.629 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:57:09.988 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$2: Take screenshot 09-00-home-screen COMPLETED
+08:57:18.541 [ INFO] maestro.cli.report.TestDebugReporter.deleteOldFiles: Performing purge of logs older than 14 days from /Users/runner/work/itogi/itogi/sim-out/shots

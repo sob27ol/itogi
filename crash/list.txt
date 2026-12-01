@@ -1,0 +1,6 @@
+total 104
+drwxrwx---   5 runner  _analyticsusers    160 Dec  1 08:54 .
+drwx------+ 15 runner  staff              480 Dec  1 08:30 ..
+drwxrwx---   2 runner  _analyticsusers     64 Nov 23 07:44 Retired
+-rw-------@  1 runner  _analyticsusers  36652 Dec  1 08:54 searchd-2026-12-01-085433.ips
+-rw-------@  1 runner  _analyticsusers  12586 Dec  1 08:30 xcodebuild-2026-12-01-083007.ips

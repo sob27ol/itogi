@@ -1,0 +1,4 @@
+Running on iPhone 17 Pro Max - iOS 26.5 - C7E47F48-6A76-4B9F-AC71-6B8190967A94
+ > Flow 09a Приложение уходит в фон перед уведомлением
+Press Home key... COMPLETED
+Take screenshot 09-00-home-screen... COMPLETED
